@@ -1,0 +1,5 @@
+{
+  "buildCommand": "mkdir -p public && cp -R index.html style.css analyzer.js app.js assets public/",
+  "outputDirectory": "public",
+  "functions": { "api/analyze.py": { "maxDuration": 35 } }
+}

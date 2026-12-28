@@ -9,8 +9,20 @@
     />
     <title>BriefReady — Client request to project brief</title>
     <link rel="icon" href="assets/mark.svg" />
-    <link rel="preload" as="font" type="font/woff2" href="assets/newsreader-latin-standard-normal.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="assets/newsreader-latin-standard-italic.woff2" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/newsreader-latin-standard-normal.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/newsreader-latin-standard-italic.woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -72,16 +84,49 @@
           placeholder="“Hey, we need a simple website for our bakery. Could you get it ready by next week?”"
           spellcheck="true"
           autocomplete="off"
-          aria-describedby="hint"
+          aria-describedby="hint cloudNote"
         ></textarea>
         <div class="between baseline">
           <div class="row">
             <span id="counter">0 / 6,000</span
             ><button type="button" id="clear" hidden>Clear</button>
           </div>
+          <div id="modes" role="group" aria-label="Analysis method">
+            <button type="button" id="local" aria-pressed="true">
+              On device
+            </button>
+            <button type="button" id="gemini" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <path
+                  fill="currentColor"
+                  d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"
+                /></svg
+              >Gemini
+            </button>
+          </div>
+          <button type="button" class="outline" id="cancel" hidden>
+            Cancel
+          </button>
           <button class="primary" id="analyze">
             Analyze request<i data-i="arrow-right"></i>
           </button>
+        </div>
+        <div id="cloudNote" hidden>
+          <p id="disclosure">
+            BriefReady sends your message to Google Gemini through our server.
+            Remove confidential details first.
+          </p>
+          <div id="accessLine" hidden>
+            <label for="access">Demo access code</label
+            ><input
+              id="access"
+              type="password"
+              autocomplete="off"
+              maxlength="128"
+            />
+          </div>
+          <p id="availability" role="status"></p>
+          <p id="progress" role="status"></p>
         </div>
       </form>
       <div class="examples-line">

@@ -1,8 +1,8 @@
 # BriefReady
 
-[Open the demo](https://shyguy6479.github.io/BriefReady/) · Team TeachHack · HackTheFuture, Round 2
+[Open the demo](https://shyguy6479.github.io/BriefReady/) · [Vercel app](https://briefready-teachhack.vercel.app/) · Team TeachHack · HackTheFuture, Round 2
 
-BriefReady turns one client message into an editable project brief. Its review separates explicit wording, unclear language and missing decisions. Select any quote to check it in the original. There is no sign-in, API key, installation or database.
+BriefReady turns one client message into an editable project brief. Its review separates explicit wording, unclear language and missing decisions. Select any quote to check it in the original. On-device analysis requires no account or key. The optional Gemini mode requires a server-side Google API key.
 
 ## 60-second walkthrough
 
@@ -12,20 +12,44 @@ BriefReady turns one client message into an editable project brief. Its review s
 4. Open **Questions**. Edit or remove answered questions. Copy the remaining questions, copy everything, or download the draft as plain text.
 5. Select **New request** to clear the workspace. Compare the mobile app and brand identity examples.
 
+## Gemini analysis
+
+Select **Gemini** in the message editor to check availability. This sends a status request without the message. Only **Analyze with Gemini** sends your text. The server calls the [Google Gemini API](https://ai.google.dev/gemini-api/docs/structured-output) with a JSON schema. The default model is Gemini 3.1 Flash-Lite. Pydantic checks the response shape, labels and length bounds. The API drops unsupported quotes, and the browser checks every surviving quote again. Local checks handle conflicting values, price caps, dates, milestones and exclusions. Every draft value starts as source wording or an explicit unresolved field. Generated follow-up questions remain editable.
+
+The review identifies the analysis mode. If the cloud request fails, a dialog offers an explicit on-device retry. Cancel keeps the previous review. Stopping a request does not undo transmission or guarantee cancellation at Google.
+
 ## Run locally
 
-Open index.html directly in a modern browser. All scripts, fonts and illustrations are bundled. For localhost, run the following in this folder and open http://127.0.0.1:8080/.
+Open index.html directly for on-device analysis only. For the full app, install Python 3.11+ and run these commands in this folder.
 
-    python3 -m http.server 8080 --bind 127.0.0.1
+    python3 -m venv .venv
+    .venv/bin/python -m pip install -r requirements.txt
+    .venv/bin/python serve.py
 
-Run the extractor regression suite with Node.js 20 or newer. No package installation is needed.
+Use http://127.0.0.1:8765/. Place a dedicated [Google AI Studio key](https://aistudio.google.com/apikey) in a private .env file as `GEMINI_API_KEY=your_key` or export it in the server environment. The local server rereads the file. Keep it out of version control. Avoid serving this folder with a generic static file server, which may expose .env. The local app exposes only public assets and the /api/analyze route.
 
-    node --test tests/analyzer.test.js
+## Deploy
+
+Import the repository on Vercel using the Other preset. The build copies a public allowlist. Python in api/analyze.py runs as a function. Set GEMINI_API_KEY as a sensitive production variable and redeploy. GEMINI_MODEL optionally overrides the model. BRIEF_ACCESS_CODE optionally gates access to the proxy. Use a dedicated key, set provider quotas and configure platform rate limits before public traffic. The app's limit of 12 attempts per minute per warm process does not cap total spend across instances. Never add a service key to browser JavaScript, a static config, a URL or a git commit.
+
+GitHub Pages serves the frontend only. This project's Pages origin calls the Vercel backend. If you fork, update the host and endpoint in app.js and the allowed Pages origin in api/analyze.py, or run both on the same Vercel origin. GET /api/analyze reports configuration, without testing the provider. POST accepts a JSON object with one string field named text.
+
+## Tests
+
+Run the following with Node.js 20+ and the Python environment above.
+
+    node --test tests/*.test.js
+    node tests/benchmark.cjs
+    node tests/precision.cjs
+    .venv/bin/python -m unittest discover -s tests
+
+The 20 targeted checks cover non-final dates, item prices, explicit exclusions, context and offline features. The on-device baseline at ff222cd passed 5/20 and the tuned rules passed 20/20 on those same cases. They are developer-written examples, not an independent accuracy estimate. The hybrid tests use simulated model outputs. The Python tests mock the provider and check response validation, limits, status codes and file isolation.
 
 The optional end-to-end check needs playwright-core and Google Chrome. Run from the project root.
 
     npm install --no-save --package-lock=false playwright-core
     node tests/browser.cjs
+    node tests/cloud.cjs http://127.0.0.1:8765/
 
 To test a deployment, pass its full URL as the first argument to tests/browser.cjs. GitHub Pages serves the repository root on main. No build step is needed.
 
@@ -38,9 +62,9 @@ To test a deployment, pass its full URL as the first argument to tests/browser.c
 
 ## Choices and limitations
 
-The Round 1 proposal considered Streamlit, Gemini and Pydantic. This version uses deterministic JavaScript running on the device. That makes the deployment reproducible on static hosting and keeps pasted messages out of a model provider's systems. Codex assisted development of the implementation, interface, tests and documentation. No generative model processes client text at runtime.
+The web interface uses HTML, CSS and JavaScript, with Python, FastAPI and Pydantic for Gemini. OpenAI Codex assisted development of the implementation, interface, tests and documentation.
 
-Use one request of up to 6,000 characters. No analytics, application storage or request uploads are included. The host still receives ordinary page visits. Avoid confidential data. Copies, local files and browser-managed restoration are outside the app's control.
+Use one request of up to 6,000 characters. On-device analysis runs in the browser. Gemini mode sends the message through the backend to Google. BriefReady has no request database or analytics. Hosting and Google may process or retain information under their respective terms. Remove sensitive information and obtain any necessary client permission first. Clipboard copies and downloads can persist beyond the tab.
 
 This is a draft aid. Unfamiliar vocabulary, mixed languages, multiple projects, indirect references, conditions or complex negations can be missed or misclassified. “Confirmed” indicates detected wording, not legal agreement. “Missing” means no clear answer was recognized. Dates are not checked against today's date. Review every field. Edits to fields, tasks and questions are independent. Reanalysis replaces the draft after confirmation. Closing the tab may lose changes.
 

@@ -8,7 +8,7 @@ const BriefReady = (() => {
   const pageNames =
     /\b(?:home(?:page)?|about(?: us)?|services|pricing|contact(?: us)?(?! form)|menu|portfolio|gallery|testimonials|case studies|products?|blog|FAQ|checkout|shop|team|categories|cart|support|bookings?|profile|settings|onboarding|login|sign[ -]?up)\b/gi;
   const features =
-    /\b(?:contact forms?|enquiry forms?|inquiry forms?|booking (?:forms?|calendar|system)|online (?:payments?|ordering|booking)|(?:user |social |google )?(?:log[ -]?in|sign[ -]?in|sign[ -]?up|registration|authentication|accounts?)|(?:payment|stripe|razorpay) (?:gateway|links?|integration|processing|checkout)|payments?|(?:shopping )?cart|checkout|product (?:catalog(?:ue)?|search|filters?)|(?:live )?chat(?:bot)?|(?:email |push )?notifications?|admin (?:panel|dashboard)|search(?: bar)?|filters?|(?:newsletter|email) (?:signup|sign-up|subscription)|forms?|(?:class |appointment )?bookings?|subscriptions?|reservations?|wishlist|analytics|WhatsApp(?: button| link| integration)?|Google Maps|map embed|GPS tracking|reports?|file uploads?|reviews|(?:social media|social) links|dark mode|export to (?:CSV|PDF)|CSV export|PDF export|order tracking|live stock levels|(?:appointment |class )?scheduler|scheduling|calendar|inventory management|photo gallery|image carousel|CMS|API integration|blog section|SEO|multilingual support|password reset|donations?|shopping basket|product listings?|coupon codes?|Stripe|Razorpay|PayPal)\b/gi;
+    /\b(?:(?:work|works|run|runs) offline|offline (?:support|mode)|contact forms?|enquiry forms?|inquiry forms?|booking (?:forms?|calendar|system)|online (?:payments?|ordering|booking)|(?:user |social |google )?(?:log[ -]?in|sign[ -]?in|sign[ -]?up|registration|authentication|accounts?)|(?:payment|stripe|razorpay) (?:gateway|links?|integration|processing|checkout)|payments?|(?:shopping )?cart|checkout|product (?:catalog(?:ue)?|search|filters?)|(?:live )?chat(?:bot)?|(?:email |push )?notifications?|admin (?:panel|dashboard)|search(?: bar)?|filters?|(?:newsletter|email) (?:signup|sign-up|subscription)|forms?|(?:class |appointment )?bookings?|subscriptions?|reservations?|wishlist|analytics|WhatsApp(?: button| link| integration)?|Google Maps|map embed|GPS tracking|reports?|file uploads?|reviews|(?:social media|social) links|dark mode|export to (?:CSV|PDF)|CSV export|PDF export|order tracking|live stock levels|(?:appointment |class )?scheduler|scheduling|calendar|inventory management|photo gallery|image carousel|CMS|API integration|blog section|SEO|multilingual support|password reset|donations?|shopping basket|product listings?|coupon codes?|Stripe|Razorpay|PayPal)\b/gi;
   const limits =
     /\b(?:wordpress|webflow|shopify|react(?:\.js)?|vue(?:\.js)?|next\.js|tailwind(?: css)?|figma|flutter|wix|squarespace|woocommerce|firebase|supabase|django|python|node\.js|html|pdf|svg|png|jpeg|jpg|ai files?|mobile[- ](?:first|friendly|responsive)|responsive|iOS|android|WCAG(?: [\d.]+)?(?: AA[A]?)?|chrome|safari|desktop only|english|hindi|telugu)\b/gi;
   const money =
@@ -22,7 +22,7 @@ const BriefReady = (() => {
   const uncertain =
     /\b(?:maybe|possibly|perhaps|might|could (?!you)|optional(?:ly)?|if possible|if (?:time|budget)|would be nice|nice[- ]to[- ]have|not sure|consider(?:ing)?|probably|ideally|hopefully|tentative(?:ly)?|tbd|to be (?:confirmed|decided)|unsure|around|roughly|approximately|about (?=\d|[₹$£€])|prefer(?:ably)?|potentially|flexible|or\b(?! less| fewer| under))|\?/i;
   const negative =
-    /\b(?:no(?! later than| more than)|not(?! more than)|never|without|exclude[ds]?|excluding|avoid|skip|except|don['’]t|doesn['’]t|won['’]t|can['’]t|isn['’]t|out of scope|do not|rather than|instead of)\b/i;
+    /\b(?:no(?! later than| more than)|not(?! more than)|never|without|exclude[ds]?|excluding|avoid|skip|except|don['’]t|doesn['’]t|won['’]t|can['’]t|isn['’]t|out of scope|leave out|can wait|defer(?:red)?|postpone[ds]?|phase (?:two|2) only|do not|rather than|instead of)\b/i;
   const questions = {
     deliverable: "What exactly should I deliver at handoff?",
     scope:
@@ -35,6 +35,7 @@ const BriefReady = (() => {
     acceptance: "What checks must the work pass, and who will sign it off?",
     constraints: "Which tools, formats or platform requirements are mandatory?",
     style: "Could you share a reference and point out what you like about it?",
+    milestones: "Which intermediate dates and review steps are fixed?",
     extra: "Which items are essential for this phase?",
     exclusions: "What should we explicitly leave out of this phase?",
   };
@@ -48,6 +49,7 @@ const BriefReady = (() => {
     acceptance: "Acceptance criteria",
     constraints: "Technical requirements",
     style: "Design & quality",
+    milestones: "Milestones",
     extra: "Scope details",
     exclusions: "Exclusions",
   };
@@ -80,6 +82,18 @@ const BriefReady = (() => {
       day <= new Date(Date.UTC(year, month, 0)).getUTCDate()
     );
   }
+  const prior =
+    /\b(?:reference (?:site|app|website)|(?:old|previous|current|existing) (?:website|site|app|store)|already (?:have|use|own)|launched on|originally (?:built|launched))\b/i;
+  const phase =
+    /\b(?:first draft|initial draft|first cut|mockups?|prototype|sign[- ]?off|feedback|design review|wireframes?|kickoff|kick-off|review meeting|interim delivery|beta test)\b/i;
+  const finalDate =
+    /\b(?:launch(?:es)?|go live|final (?:handoff|delivery|release|version)|production release|publish)\b/i;
+  const otherCost =
+    /\b(?:products? (?:sell|cost)|sells? for|each|per (?:order|item|product|ticket)|booking deposit|ticket price|unit price|shipping fee|menu prices?)\b/i;
+  const partialCost =
+    /\b(?:per|hourly|rate|price|deposit|costs?|monthly|weekly|yearly|hosting|subscription fee)\b/i;
+  const action =
+    /\b(?:redesign|revamp|rebuild|build|create|need|replace|add|want|update|migrate)\b/i;
   function analyze(text) {
     if (typeof text !== "string" || !text.trim() || text.length > 6000)
       throw Error("Enter a client request of up to 6,000 characters.");
@@ -98,7 +112,7 @@ const BriefReady = (() => {
     };
     const chunks = text
       .split(
-        /(?:[\n;!•]+|(?<!\bRs)\.(?=\s|$)|(?<=\?)\s+|\s+(?=(?:with no\b|without\b|excluding\b|except\b|(?:and )?(?:maybe|perhaps|possibly|ideally)\b|(?:and )?(?:budget is|deadline is)\b))|\s+and\s+(?=(?:no |not |don[’\x27]t ))|,?\s+(?:but|however)\s+|,\s+(?=(?:we |i |they |(?:no|without|maybe|possibly|ideally|optional|budget|deadline|launch|due)\b))|\s+and\s+(?=(?:we |i |they |maybe |no |without |ideally |possibly )))/i,
+        /(?:[\n;!•]+|(?<!\bRs)\.(?=\s|$)|(?<=\?)\s+|(?:,\s*|\s+and\s+)(?=(?:final (?:delivery|handoff|launch|release)|launch |go live |first draft |deadline |budget |leave out |exclude |include |add |we need ))|\s+(?=(?:with no\b|without\b|excluding\b|except\b|(?:and )?(?:maybe|perhaps|possibly|ideally)\b|(?:and )?(?:budget is|deadline is)\b))|\s+and\s+(?=(?:no |not |don[’\x27]t ))|,?\s+(?:but|however)\s+|,\s+(?=(?:we |i |they |(?:no|without|maybe|possibly|ideally|optional|budget|deadline|launch|due)\b))|\s+and\s+(?=(?:we |i |they |maybe |no |without |ideally |possibly )))/i,
       )
       .map((x) => x.trim())
       .filter(Boolean);
@@ -129,6 +143,7 @@ const BriefReady = (() => {
         else add("exclusions", s);
         continue;
       }
+      if (prior.test(s) && !action.test(s)) continue;
       const items = hits(s, project);
       const lower = s.toLowerCase();
       for (const q of items) {
@@ -219,8 +234,25 @@ const BriefReady = (() => {
         !/\b(?:launch|deliver|deadline|due|ship|live|release|finish)\b/i.test(
           s,
         );
+      const supply =
+        /\b(?:supply|send|provide|share)\b/i.test(s) &&
+        /\b(?:photos?|files?|copy|content|assets?|logo|text|images?)\b/i.test(
+          s,
+        );
+      const interim =
+        (supply || phase.test(s)) &&
+        !finalDate.test(s) &&
+        !/\b(?:after|from|of) (?:kick[- ]?off|approval|sign[- ]?off)\b/i.test(
+          s,
+        );
       const dates = meeting ? [] : hits(s, exactDate);
-      if (dates.length) {
+      if (interim && (dates.length || hits(s, looseDate).length)) {
+        mark(
+          "milestones",
+          s,
+          maybe || dates.length !== 1 || !calendarDate(dates[0]),
+        );
+      } else if (dates.length) {
         for (const d of dates) {
           if (
             /\b(?:supply|send|provide|share)\b/i.test(s) &&
@@ -240,7 +272,14 @@ const BriefReady = (() => {
               "deadline",
               "Check that the date is valid, includes a year and applies to final delivery.",
             );
-          else add("deadline", d);
+          else {
+            const modifier = s
+              .slice(0, s.indexOf(d))
+              .match(
+                /(?:before|after|no later than|not before|by end of day on)\s+$/i,
+              );
+            add("deadline", (modifier?.[0] || "") + d);
+          }
         }
       } else if (!meeting)
         for (const q of hits(s, looseDate))
@@ -250,7 +289,7 @@ const BriefReady = (() => {
             "Unclear",
             "Confirm a calendar date before scheduling.",
           );
-      const amounts = hits(s, money);
+      const amounts = otherCost.test(s) ? [] : hits(s, money);
       if (amounts.length) {
         if (
           maybe ||
@@ -258,7 +297,7 @@ const BriefReady = (() => {
           (/\d[kKmM]?\s*(?:-|–|to)\s*\d/.test(s) &&
             /budget|price|cost|spend|pay/i.test(s) &&
             !dates.length) ||
-          /\b(?:per|hourly|rate|price|deposit|costs?|monthly)\b/i.test(s)
+          (partialCost.test(s) && !/\b(?:project|total) budget\b/i.test(s))
         )
           flag(
             "budget",
@@ -325,6 +364,9 @@ const BriefReady = (() => {
       )
         flag("extra");
     }
+    return build(found);
+  }
+  function build(found, customQuestions = {}) {
     const isApp = found.some(
       (f) =>
         f.key === "deliverable" &&
@@ -404,7 +446,7 @@ const BriefReady = (() => {
             " look like in practice? Could you share a reference or a measurable target?";
         else if (terms)
           q = "Regarding " + terms + ", " + q[0].toLowerCase() + q.slice(1);
-        ask.push({ key, label, value: q });
+        ask.push({ key, label, value: customQuestions[key] || q });
         if (verified.length)
           fields.push({
             key: key + "-open",
@@ -422,6 +464,120 @@ const BriefReady = (() => {
       .map((f) => ({ value: f.quote, done: false }));
     return { rows, fields, ask, checklist };
   }
-  return { analyze, TBC };
+  // Gemini interprets meaning. This layer has the last word on evidence and
+  // builds drafts from the literal source, never a generated summary.
+  function fromGemini(text, response) {
+    if (
+      !Array.isArray(response?.findings) ||
+      !response.findings.length ||
+      response.findings.length > 40
+    )
+      throw Error("evidence");
+    const local = analyze(text).rows.filter((r) => r.quote);
+    const rows = [],
+      followups = {};
+    let discarded = Number(response.discarded) || 0;
+    const overlap = (a, b) =>
+      a.toLowerCase().includes(b.toLowerCase()) ||
+      b.toLowerCase().includes(a.toLowerCase());
+    function include(item) {
+      const existing = rows.find(
+        (r) => r.key === item.key && overlap(r.quote, item.quote),
+      );
+      if (!existing) rows.push(item);
+      else if (item.status === "Unclear" && existing.status !== "Unclear")
+        Object.assign(existing, item);
+    }
+    for (const item of response.findings) {
+      let { key, quote, status, question } = item;
+      if (
+        !Object.hasOwn(labels, key) ||
+        !["Confirmed", "Unclear"].includes(status) ||
+        typeof quote !== "string" ||
+        !quote.trim() ||
+        quote.length > 500 ||
+        !text.includes(quote)
+      ) {
+        discarded++;
+        continue;
+      }
+      const matching = local.filter((r) => overlap(r.quote, quote));
+      const excluded = matching.find(
+        (r) =>
+          r.key === "exclusions" &&
+          r.quote.toLowerCase().includes(quote.toLowerCase()),
+      );
+      const milestone = matching.find((r) => r.key === "milestones");
+      if (key !== "exclusions" && (excluded || negative.test(quote))) {
+        if (excluded) include({ ...excluded });
+        discarded++;
+        continue;
+      }
+      if (key === "deadline" && milestone) {
+        include({ ...milestone });
+        continue;
+      }
+      if (key === "exclusions" && !negative.test(quote)) {
+        discarded++;
+        continue;
+      }
+      const direct = matching.find(
+        (r) => r.key === key && r.status === "Confirmed",
+      );
+      const doubt = matching.find(
+        (r) => r.key === key && r.status === "Unclear",
+      );
+      let reason = "";
+      // Never promote a partial quote from a tentative statement.
+      if (
+        uncertain.test(quote) ||
+        (doubt && !direct) ||
+        (key === "style" && hits(quote, style).length)
+      ) {
+        status = "Unclear";
+        if (doubt) quote = doubt.quote;
+      }
+      if (key === "deadline" || key === "budget") {
+        // Only a validated final date / project amount may become a commitment.
+        if (direct && status === "Confirmed") quote = direct.quote;
+        else if (!direct) status = "Unclear";
+      }
+      if (status === "Unclear") {
+        reason =
+          doubt?.reason ||
+          "Check this point with the client before including it.";
+        if (
+          item.status === "Unclear" &&
+          typeof question === "string" &&
+          question.endsWith("?") &&
+          question.length <= 220 &&
+          !/[<>\r\n]|https?:/i.test(question) &&
+          !(
+            /\d/.test(question) &&
+            question.match(/\d+/g).some((d) => !text.includes(d))
+          )
+        ) {
+          followups[key] ??= question;
+        }
+      }
+      include({ key, quote, status, reason });
+    }
+    if (!rows.length) throw Error("evidence");
+    // Recover objective omissions, retaining unresolved conflicts and explicit exclusions.
+    for (const r of local) {
+      if (
+        ["deadline", "budget", "milestones", "exclusions", "style"].includes(
+          r.key,
+        ) ||
+        (r.key === "scope" && hits(r.quote, count).length) ||
+        (r.status === "Unclear" && r.key === "features")
+      )
+        include({ ...r });
+    }
+    const result = build(rows, followups);
+    result.discarded = discarded;
+    return result;
+  }
+  return { analyze, fromGemini, TBC };
 })();
 if (typeof module !== "undefined") module.exports = BriefReady;
