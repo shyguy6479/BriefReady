@@ -14,17 +14,23 @@ const assert = require("node:assert/strict");
       const text =
         "Build a web app. Readers can reserve a study room. Maybe support group sessions.";
       await page.route("**/api/analyze", async (route) => {
-        if (route.request().method() === "GET")
-          return route.fulfill({
-            json: { configured: true, protected: false },
-          });
         posts++;
         assert.equal(route.request().method(), "POST");
-        assert.deepEqual(route.request().postDataJSON(), { text });
-        if (mode === "quota")
-          return route.fulfill({ status: 429, json: { error: "quota" } });
-        if (mode === "pause") {
+        assert.equal(route.request().postDataJSON().text.trim(), text);
+        if (mode === "network") return route.abort();
+        if (mode === "invalid")
+          return route.fulfill({ status: 200, body: "not json" });
+        if (mode === "empty")
+          return route.fulfill({
+            json: { model: "gemini-3.1-flash-lite", findings: [] },
+          });
+        if (mode === "pause" || mode === "timeout") {
           await new Promise((r) => setTimeout(r, 600));
+        } else if (mode !== "ok") {
+          return route.fulfill({
+            status: mode === "quota" ? 429 : 503,
+            json: { error: mode },
+          });
         }
         await route.fulfill({
           json: {
@@ -59,6 +65,15 @@ const assert = require("node:assert/strict");
           },
         });
       });
+      await page.addInitScript(() => {
+        const timer = window.setTimeout.bind(window);
+        window.setTimeout = (fn, delay, ...args) =>
+          timer(
+            fn,
+            window.shortTimer && delay === 33000 ? 100 : delay,
+            ...args,
+          );
+      });
       await page.goto(process.argv[2] || "http://127.0.0.1:8765/", {
         timeout: 30000,
       });
@@ -75,7 +90,9 @@ const assert = require("node:assert/strict");
           true,
         );
       await page.fill("#request", text);
-      await page.click("#gemini");
+      assert.equal(await page.locator("#local, #gemini").count(), 0);
+      assert.match(await page.innerText("#analyze"), /Analyze with Gemini/);
+      assert.match(await page.innerText("#disclosure"), /Google Gemini/);
       await fit();
       assert.ok(await page.isVisible("#cloudNote"));
       assert.ok(!(await page.isVisible("#hint")));
@@ -101,33 +118,55 @@ const assert = require("node:assert/strict");
             .evaluateAll((xs) => xs.map((x) => x.value))
         ).includes("Are group sessions needed at launch?"),
       );
+      assert.equal(posts, 1);
       await click("edit");
-      await page.click("#local");
+      await page.fill("#request", text + " ");
+      mode = "pause";
       await page.click("#analyze");
       await page.click("#ok");
-      await page.waitForSelector("#engine");
-      assert.match(await page.innerText("#engine"), /On-device/);
-      await click("go-brief");
-      await page.fill("#fields-0", "My manual draft");
-      await click("edit");
-      mode = "quota";
-      await page.click("#gemini");
-      await page.click("#analyze");
-      await page.click("#ok");
-      await page.waitForSelector("#modal[open]");
-      await page.getByText("Gemini unavailable", { exact: true }).waitFor();
-      await page.keyboard.press("Escape");
+      await page.waitForSelector("#cancel");
+      await fit();
+      await page.click("#cancel");
+      await page.waitForSelector("#analyze:enabled");
+      assert.equal(await page.inputValue("#request"), text + " ");
+      assert.ok(!(await page.isVisible("#engine")));
       await click("resume");
       await click("go-brief");
-      assert.equal(await page.inputValue("#fields-0"), "My manual draft");
-      await click("edit");
-      mode = "pause";
-      await page.click("#gemini");
-      await page.click("#analyze");
-      await page.click("#ok");
-      await page.click("#cancel");
-      await page.waitForSelector("#analyze");
-      assert.equal(await page.inputValue("#request"), text);
+      assert.equal(await page.inputValue("#fields-0"), "Preserve my edits");
+      for (const [failure, reason] of Object.entries({
+        quota: /quota/,
+        network: /reach/,
+        invalid: /evidence/,
+        empty: /evidence/,
+        not_configured: /configured/,
+        provider: /complete/,
+        timeout: /too long/,
+      })) {
+        await click("new");
+        await page.click("#ok");
+        await page.fill("#request", text);
+        mode = failure;
+        await page.evaluate(
+          (short) => (window.shortTimer = short),
+          mode === "timeout",
+        );
+        const before = posts;
+        await page.click("#analyze");
+        await page.waitForSelector("#engine.fallback");
+        assert.equal(posts, before + 1);
+        assert.equal(await page.isVisible("#modal[open]"), false);
+        assert.match(await page.innerText("#engine"), /On-device analysis/);
+        assert.match(await page.innerText("#engine"), reason);
+        await fit();
+        await click("edit");
+        mode = "ok";
+        await page.evaluate(() => (window.shortTimer = false));
+        await page.click("#analyze");
+        await page.click("#ok");
+        await page.waitForSelector("#engine:not(.fallback)");
+        assert.match(await page.innerText("#engine"), /Gemini/);
+        assert.equal(posts, before + 2);
+      }
       assert.deepEqual(problems, []);
       console.log(width, "Gemini simulation passed");
       await page.close();

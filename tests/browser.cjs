@@ -24,11 +24,24 @@ const url =
           },
         });
       });
+      let attempts = 0;
+      if (!url.startsWith("file:"))
+        await page.route("**/api/analyze", (route) => {
+          assert.equal(route.request().method(), "POST");
+          attempts++;
+          return route.fulfill({
+            status: 503,
+            json: { error: "not_configured" },
+          });
+        });
       await page.goto(url, { timeout: 30000 });
       await page.evaluate(() => document.fonts.ready);
       // Let the browser finish its initial favicon and font requests.
       await page.waitForLoadState("networkidle");
-      page.on("request", (request) => traffic.push(request.url()));
+      page.on("request", (request) => {
+        if (!request.url().endsWith("/api/analyze"))
+          traffic.push(request.url());
+      });
       const click = (a) =>
         page
           .locator('[data-action="' + a + '"]')
@@ -49,6 +62,7 @@ const url =
       assert.ok(await page.isVisible("#request"));
       await click("sample-0");
       await page.click("#analyze");
+      await page.waitForSelector("#engine");
       await verify();
       await click("filter-Unclear");
       await page.locator(".quote").filter({ hasText: "quickly" }).click();
@@ -103,16 +117,19 @@ const url =
       );
       await page.click("#paste");
       await page.click("#analyze");
+      await page.waitForSelector("#engine");
       assert.equal(await page.locator("#original img").count(), 0);
       await verify();
       await click("new");
       await page.click("#ok");
       await click("sample-2");
       await page.click("#analyze");
+      await page.waitForSelector("#engine");
       await click("go-ask");
       assert.equal(await page.locator(".askrow").count(), 0);
       await verify();
-      console.log(width + "px passed, no application requests after load");
+      assert.equal(attempts, url.startsWith("file:") ? 0 : 3);
+      console.log(width + "px passed,", attempts, "mocked Gemini requests");
       await page.close();
     }
   } finally {

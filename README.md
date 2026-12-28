@@ -2,11 +2,11 @@
 
 [Open the demo](https://shyguy6479.github.io/BriefReady/) · [Vercel app](https://briefready-teachhack.vercel.app/) · Team TeachHack · HackTheFuture, Round 2
 
-BriefReady turns one client message into an editable project brief. Its review separates explicit wording, unclear language and missing decisions. Select any quote to check it in the original. On-device analysis requires no account or key. The optional Gemini mode requires a server-side Google API key.
+BriefReady turns one client message into an editable project brief. Its review separates explicit wording, unclear language and missing decisions. Select any quote to check it in the original. Each new web analysis starts with Gemini. If Gemini fails, BriefReady automatically completes the review on your device. The public demo needs no sign-in or personal API key.
 
 ## 60-second walkthrough
 
-1. Paste **Build a modern website quickly.** and select **Analyze request**.
+1. Paste **Build a modern website quickly.** and select **Analyze with Gemini**.
 2. Select **Unclear**. Click “quickly” to find the source. No delivery date was inferred.
 3. Open **Draft brief**. Change a field after obtaining a client answer, add a checklist item and check it. The original review stays unchanged.
 4. Open **Questions**. Edit or remove answered questions. Copy the remaining questions, copy everything, or download the draft as plain text.
@@ -14,9 +14,9 @@ BriefReady turns one client message into an editable project brief. Its review s
 
 ## Gemini analysis
 
-Select **Gemini** in the message editor to check availability. This sends a status request without the message. Only **Analyze with Gemini** sends your text. The server calls the [Google Gemini API](https://ai.google.dev/gemini-api/docs/structured-output) with a JSON schema. The default model is Gemini 3.1 Flash-Lite. Pydantic checks the response shape, labels and length bounds. The API drops unsupported quotes, and the browser checks every surviving quote again. Local checks handle conflicting values, price caps, dates, milestones and exclusions. Every draft value starts as source wording or an explicit unresolved field. Generated follow-up questions remain editable.
+Typing and loading examples stay local. Submitting via **Analyze with Gemini** or the keyboard shortcut sends the message to the server. The server calls the [Google Gemini API](https://ai.google.dev/gemini-api/docs/structured-output) with a JSON schema. The default model is Gemini 3.1 Flash-Lite. Pydantic checks the response shape, labels and length bounds. The API drops unsupported quotes, and the browser checks every surviving quote again. Local checks handle conflicting values, price caps, dates, milestones and exclusions. Every draft value starts as source wording or an explicit unresolved field. Generated follow-up questions remain editable.
 
-The review identifies the analysis mode. If the cloud request fails, a dialog offers an explicit on-device retry. Cancel keeps the previous review. Stopping a request does not undo transmission or guarantee cancellation at Google.
+The review identifies the engine used. A timeout, quota limit, server error, network failure or unusable response triggers an automatic on-device review with a reason. Every new analysis tries Gemini again. To retry the same message after fallback, choose **Edit** and analyze again. Confirming reanalysis replaces previous edits. **Cancel** stops waiting and preserves the draft without triggering fallback. Stopping a request does not undo transmission or guarantee cancellation at Google.
 
 ## Run locally
 
@@ -51,7 +51,7 @@ The optional end-to-end check needs playwright-core and Google Chrome. Run from 
     node tests/browser.cjs
     node tests/cloud.cjs http://127.0.0.1:8765/
 
-To test a deployment, pass its full URL as the first argument to tests/browser.cjs. GitHub Pages serves the repository root on main. No build step is needed.
+Pass a deployment URL to either browser test to check the deployed frontend. Both intercept the API in web tests. The cloud suite simulates success, cancellation, automatic fallback and recovery. The workflow suite tests offline files or a simulated provider outage. GitHub Pages serves the repository root on main. No build step is needed.
 
 ## How it works
 
@@ -64,7 +64,7 @@ To test a deployment, pass its full URL as the first argument to tests/browser.c
 
 The web interface uses HTML, CSS and JavaScript, with Python, FastAPI and Pydantic for Gemini. OpenAI Codex assisted development of the implementation, interface, tests and documentation.
 
-Use one request of up to 6,000 characters. On-device analysis runs in the browser. Gemini mode sends the message through the backend to Google. BriefReady has no request database or analytics. Hosting and Google may process or retain information under their respective terms. Remove sensitive information and obtain any necessary client permission first. Clipboard copies and downloads can persist beyond the tab.
+Use one request of up to 6,000 characters. Submitting in the web app sends the message through the backend to Google. Fallback cannot undo that transmission. Open the offline HTML file directly to keep text on your device. BriefReady has no request database or analytics. Hosting and Google may process or retain information under their respective terms. Remove sensitive information and obtain any necessary client permission first. Clipboard copies and downloads can persist beyond the tab.
 
 This is a draft aid. Unfamiliar vocabulary, mixed languages, multiple projects, indirect references, conditions or complex negations can be missed or misclassified. “Confirmed” indicates detected wording, not legal agreement. “Missing” means no clear answer was recognized. Dates are not checked against today's date. Review every field. Edits to fields, tasks and questions are independent. Reanalysis replaces the draft after confirmation. Closing the tab may lose changes.
 

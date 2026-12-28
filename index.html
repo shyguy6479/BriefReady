@@ -84,37 +84,28 @@
           placeholder="“Hey, we need a simple website for our bakery. Could you get it ready by next week?”"
           spellcheck="true"
           autocomplete="off"
-          aria-describedby="hint cloudNote"
+          aria-describedby="disclosure"
         ></textarea>
         <div class="between baseline">
           <div class="row">
             <span id="counter">0 / 6,000</span
             ><button type="button" id="clear" hidden>Clear</button>
           </div>
-          <div id="modes" role="group" aria-label="Analysis method">
-            <button type="button" id="local" aria-pressed="true">
-              On device
-            </button>
-            <button type="button" id="gemini" aria-pressed="false">
-              <svg aria-hidden="true" viewBox="0 0 20 20">
-                <path
-                  fill="currentColor"
-                  d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"
-                /></svg
-              >Gemini
-            </button>
-          </div>
+          <span id="progress" role="status"></span>
           <button type="button" class="outline" id="cancel" hidden>
             Cancel
           </button>
           <button class="primary" id="analyze">
-            Analyze request<i data-i="arrow-right"></i>
+            Analyze with Gemini<i data-i="arrow-right"></i>
           </button>
         </div>
-        <div id="cloudNote" hidden>
+        <div id="cloudNote">
           <p id="disclosure">
-            BriefReady sends your message to Google Gemini through our server.
-            Remove confidential details first.
+            <i data-i="shield-check"></i
+            ><span
+              >Analysis sends your message to Google Gemini. Remove confidential
+              details first.</span
+            >
           </p>
           <div id="accessLine" hidden>
             <label for="access">Demo access code</label
@@ -125,18 +116,13 @@
               maxlength="128"
             />
           </div>
-          <p id="availability" role="status"></p>
-          <p id="progress" role="status"></p>
         </div>
       </form>
       <div class="examples-line">
         <h2>Try an example</h2>
         <div id="examples"></div>
       </div>
-      <p id="hint">
-        <i data-i="shield-check"></i>Your request stays in this tab. Leave out
-        sensitive details.
-      </p>
+      <div id="hint" hidden></div>
     </main>
     <main id="results" hidden></main>
     <footer>

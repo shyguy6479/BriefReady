@@ -94,7 +94,7 @@ const BriefReady = (() => {
     /\b(?:per|hourly|rate|price|deposit|costs?|monthly|weekly|yearly|hosting|subscription fee)\b/i;
   const action =
     /\b(?:redesign|revamp|rebuild|build|create|need|replace|add|want|update|migrate)\b/i;
-  function analyze(text) {
+  function sourceChecks(text) {
     if (typeof text !== "string" || !text.trim() || text.length > 6000)
       throw Error("Enter a client request of up to 6,000 characters.");
     const found = [];
@@ -364,7 +364,26 @@ const BriefReady = (() => {
       )
         flag("extra");
     }
-    return build(found);
+    return found;
+  }
+  function analyze(text) {
+    return build(sourceChecks(text));
+  }
+  function checkConflicts(found) {
+    // Contradictory milestones, totals and page counts cannot silently win.
+    for (const key of ["deadline", "budget", "scope"]) {
+      const group = found.filter(
+        (x) =>
+          x.key === key &&
+          x.status === "Confirmed" &&
+          (key !== "scope" || hits(x.quote, count).length),
+      );
+      if (group.length > 1)
+        for (const x of group) {
+          x.status = "Unclear";
+          x.reason = "Multiple values were found. Agree on which one applies.";
+        }
+    }
   }
   function build(found, customQuestions = {}) {
     const isApp = found.some(
@@ -383,20 +402,7 @@ const BriefReady = (() => {
       !found.some(
         (f) => f.key === "deliverable" && /website|app|site/i.test(f.quote),
       );
-    // Contradictory milestones, totals and page counts cannot silently win.
-    for (const key of ["deadline", "budget", "scope"]) {
-      const group = found.filter(
-        (x) =>
-          x.key === key &&
-          x.status === "Confirmed" &&
-          (key !== "scope" || hits(x.quote, count).length),
-      );
-      if (group.length > 1)
-        for (const x of group) {
-          x.status = "Unclear";
-          x.reason = "Multiple values were found. Agree on which one applies.";
-        }
-    }
+    checkConflicts(found);
     const required = [
       "deliverable",
       ...(isDesign ? ["constraints"] : ["scope", "features"]),
@@ -473,7 +479,9 @@ const BriefReady = (() => {
       response.findings.length > 40
     )
       throw Error("evidence");
-    const local = analyze(text).rows.filter((r) => r.quote);
+    // Check the evidence without generating a second, local draft.
+    const local = sourceChecks(text);
+    checkConflicts(local);
     const rows = [],
       followups = {};
     let discarded = Number(response.discarded) || 0;
