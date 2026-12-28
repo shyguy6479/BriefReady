@@ -159,3 +159,16 @@ for (const date of [
     ),
   );
 }
+test("a range is not an agreed single count", () => {
+  const r = check("Build 5-6 pages. Budget ₹20-30k.");
+  assert.ok(r.has("scope", "Unclear"));
+  assert.ok(r.has("budget", "Unclear"));
+});
+test("a meeting is not a handoff deadline", () =>
+  assert.ok(check("We should talk tomorrow.").has("deadline", "Missing")));
+test("content owner by role", () =>
+  assert.ok(
+    check("My assistant will share the copy.").has("content", "Confirmed"),
+  ));
+test("amount without currency remains open", () =>
+  assert.ok(check("We can pay 50k.").has("budget", "Unclear")));

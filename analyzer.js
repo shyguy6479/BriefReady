@@ -8,7 +8,7 @@ const BriefReady = (() => {
   const pageNames =
     /\b(?:home(?:page)?|about(?: us)?|services|pricing|contact(?: us)?(?! form)|menu|portfolio|gallery|testimonials|case studies|products?|blog|FAQ|checkout|shop|team|categories|cart|support|bookings?|profile|settings|onboarding|login|sign[ -]?up)\b/gi;
   const features =
-    /\b(?:contact forms?|enquiry forms?|inquiry forms?|booking (?:forms?|calendar|system)|online (?:payments?|ordering|booking)|(?:user |social |google )?(?:log[ -]?in|sign[ -]?in|sign[ -]?up|registration|authentication|accounts?)|(?:payment|stripe|razorpay) (?:gateway|links?|integration|processing|checkout)|payments?|(?:shopping )?cart|checkout|product (?:catalog(?:ue)?|search|filters?)|(?:live )?chat(?:bot)?|(?:email |push )?notifications?|admin (?:panel|dashboard)|search(?: bar)?|filters?|(?:newsletter|email) (?:signup|sign-up|subscription)|forms?|(?:class |appointment )?bookings?|subscriptions?|reservations?|wishlist|analytics|WhatsApp(?: button| link| integration)?|Google Maps|map embed|GPS tracking|reports?|file uploads?|reviews|(?:social media|social) links|dark mode|export to (?:CSV|PDF)|CSV export|PDF export|order tracking|scheduling|calendar|inventory management|photo gallery|image carousel|CMS|API integration|blog section|SEO|multilingual support|password reset|donations?|shopping basket|product listings?|coupon codes?|Stripe|Razorpay|PayPal)\b/gi;
+    /\b(?:contact forms?|enquiry forms?|inquiry forms?|booking (?:forms?|calendar|system)|online (?:payments?|ordering|booking)|(?:user |social |google )?(?:log[ -]?in|sign[ -]?in|sign[ -]?up|registration|authentication|accounts?)|(?:payment|stripe|razorpay) (?:gateway|links?|integration|processing|checkout)|payments?|(?:shopping )?cart|checkout|product (?:catalog(?:ue)?|search|filters?)|(?:live )?chat(?:bot)?|(?:email |push )?notifications?|admin (?:panel|dashboard)|search(?: bar)?|filters?|(?:newsletter|email) (?:signup|sign-up|subscription)|forms?|(?:class |appointment )?bookings?|subscriptions?|reservations?|wishlist|analytics|WhatsApp(?: button| link| integration)?|Google Maps|map embed|GPS tracking|reports?|file uploads?|reviews|(?:social media|social) links|dark mode|export to (?:CSV|PDF)|CSV export|PDF export|order tracking|live stock levels|(?:appointment |class )?scheduler|scheduling|calendar|inventory management|photo gallery|image carousel|CMS|API integration|blog section|SEO|multilingual support|password reset|donations?|shopping basket|product listings?|coupon codes?|Stripe|Razorpay|PayPal)\b/gi;
   const limits =
     /\b(?:wordpress|webflow|shopify|react(?:\.js)?|vue(?:\.js)?|next\.js|tailwind(?: css)?|figma|flutter|wix|squarespace|woocommerce|firebase|supabase|django|python|node\.js|html|pdf|svg|png|jpeg|jpg|ai files?|mobile[- ](?:first|friendly|responsive)|responsive|iOS|android|WCAG(?: [\d.]+)?(?: AA[A]?)?|chrome|safari|desktop only|english|hindi|telugu)\b/gi;
   const money =
@@ -183,7 +183,11 @@ const BriefReady = (() => {
           last = s.lastIndexOf(names.at(-1)) + names.at(-1).length;
         mark("scope", s.slice(first, last));
       }
-      for (const q of nums) mark("scope", q);
+      if (
+        /\b\d+\s*(?:-|–|to)\s*\d+\s+(?:pages|screens|sections|views)\b/i.test(s)
+      )
+        flag("scope", "Agree on one count for the first release.");
+      else for (const q of nums) mark("scope", q);
       if (/\blanding page\b/i.test(s) && !nums.length && !names.length)
         mark("scope", s.match(/landing page/i)[0]);
       const openCount = s.match(
@@ -209,7 +213,13 @@ const BriefReady = (() => {
       );
       if (openFeatures)
         add("features", openFeatures[0], "Unclear", vagueReason);
-      const dates = hits(s, exactDate);
+      // A time attached to a conversation is not a delivery promise.
+      const meeting =
+        /\b(?:talk|discuss|meet|meeting|call|sync|catch up)\b/i.test(s) &&
+        !/\b(?:launch|deliver|deadline|due|ship|live|release|finish)\b/i.test(
+          s,
+        );
+      const dates = meeting ? [] : hits(s, exactDate);
       if (dates.length) {
         for (const d of dates) {
           if (
@@ -217,14 +227,22 @@ const BriefReady = (() => {
             !/\b(?:launch|deadline|due|live|finish|delivery)\b/i.test(s)
           )
             continue;
-          if (maybe || dates.length > 1 || !calendarDate(d))
+          if (
+            maybe ||
+            dates.length > 1 ||
+            !calendarDate(d) ||
+            (/\b(?:kickoff|start date|started|since|founded|created in)\b/i.test(
+              s,
+            ) &&
+              !/\b(?:within|after|from|launch|deliver|due|deadline)\b/i.test(s))
+          )
             flag(
               "deadline",
               "Check that the date is valid, includes a year and applies to final delivery.",
             );
           else add("deadline", d);
         }
-      } else
+      } else if (!meeting)
         for (const q of hits(s, looseDate))
           add(
             "deadline",
@@ -237,6 +255,9 @@ const BriefReady = (() => {
         if (
           maybe ||
           amounts.length > 1 ||
+          (/\d[kKmM]?\s*(?:-|–|to)\s*\d/.test(s) &&
+            /budget|price|cost|spend|pay/i.test(s) &&
+            !dates.length) ||
           /\b(?:per|hourly|rate|price|deposit|costs?|monthly)\b/i.test(s)
         )
           flag(
@@ -256,7 +277,7 @@ const BriefReady = (() => {
           );
         }
       } else if (
-        /\b(?:budget|affordable|cheap|low[- ]cost|inexpensive|cost[- ]effective)\b/i.test(
+        /\b(?:budget|(?:pay|spend|cap|limit)\s+\d+[kKmM]?|affordable|cheap|low[- ]cost|inexpensive|cost[- ]effective)\b/i.test(
           s,
         )
       )
@@ -270,7 +291,7 @@ const BriefReady = (() => {
         )
       ) {
         if (
-          /\b(?:we|i|client|you|our team|designer|team|my team|customer|owner|agency|marketing)\b/i.test(
+          /\b(?:we|i|client|you|our team|designer|team|my team|customer|owner|agency|assistant|manager|coordinator|editor|copywriter|marketing)\b/i.test(
             s,
           ) &&
           !hits(s, style).length &&
@@ -288,7 +309,12 @@ const BriefReady = (() => {
           s,
         )
       ) {
-        if (maybe || hits(s, style).length || s.length < 18)
+        if (
+          maybe ||
+          hits(s, style).length ||
+          s.length < 18 ||
+          /\b(?:unknown|unclear|pending|later)\b/i.test(s)
+        )
           flag("acceptance", vagueReason);
         else add("acceptance", s);
       }

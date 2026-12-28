@@ -47,3 +47,7 @@ This is a draft aid. Unfamiliar vocabulary, mixed languages, multiple projects, 
 ## Research behind the design
 
 [Méndez Fernández et al., NaPiRE](https://arxiv.org/abs/1611.10288) motivated separate treatment of missing decisions. [NASA's requirements checklist](https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/) informed traceability and testable acceptance criteria. [Femmer et al.](https://www.sciencedirect.com/science/article/abs/pii/S0164121216000789) informed the use of language cues as prompts for human review. The synthetic regression suite checks implementation behavior. It does not measure accuracy on real client messages.
+
+### Reproduce the formative check
+
+Run `node tests/benchmark.cjs`. This compares seven category labels on each of 12 developer-written synthetic requests. The script reduces mixed categories to Unclear. It checks only the status of the category, not the quality or completeness of all phrases or follow-up questions. The initial run matched 80/84 field labels. We used the same examples to tune the extractor, so the retest is a regression check. The test set is small, synthetic and not independent.
