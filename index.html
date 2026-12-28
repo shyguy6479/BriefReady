@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Review a client request, check the source for each finding and draft a project brief and follow-up questions in your browser."
+    />
+    <title>BriefReady — Client request to project brief</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <a class="brand" href="#start" id="brand"
+          ><img
+            src="assets/mark.svg"
+            width="34"
+            height="34"
+            alt=""
+          />BriefReady</a
+        >
+        <nav>
+          <button id="how">
+            <i data-i="circle-question-mark"></i>How it works</button
+          ><span class="divider"></span
+          ><button id="privacy">
+            <i data-i="shield-check"></i><span>Private by design</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main id="start">
+      <section class="hero">
+        <div>
+          <h1>Turn client requests<br />into <em>clear briefs.</em></h1>
+          <p>
+            See what’s confirmed, flag vague details and draft the right
+            questions to ask before you start.
+          </p>
+        </div>
+        <img src="assets/illustration.svg" width="440" height="240" alt="" />
+      </section>
+      <form id="compose" class="panel">
+        <div class="between">
+          <label for="request"
+            ><i data-i="message-square-text"></i>Client request</label
+          >
+          <button type="button" class="small" id="paste">
+            <i data-i="clipboard-paste"></i>Paste
+          </button>
+        </div>
+        <textarea
+          id="request"
+          maxlength="6000"
+          placeholder="Paste a client email, chat message or project description here…"
+          spellcheck="true"
+          autocomplete="off"
+          aria-describedby="hint"
+        ></textarea>
+        <div class="between baseline">
+          <div class="row">
+            <span id="counter">0 / 6,000</span
+            ><button type="button" id="clear" hidden>Clear</button>
+          </div>
+          <button class="primary" id="analyze">
+            Analyze request<i data-i="arrow-right"></i>
+          </button>
+        </div>
+      </form>
+      <p id="hint">
+        <i data-i="lock-keyhole"></i>Your text stays in this tab. Leave out
+        passwords and sensitive details.
+      </p>
+      <div class="between examples-head"><h2>Try an example</h2></div>
+      <div id="examples"></div>
+    </main>
+    <main id="results" hidden></main>
+    <footer>
+      <span>BriefReady &nbsp;·&nbsp; Team TeachHack</span
+      ><button id="about">About the analysis</button>
+    </footer>
+    <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+    <div id="notice" role="status"></div>
+    <script src="assets/icons.js"></script>
+    <script src="analyzer.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
