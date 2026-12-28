@@ -35,6 +35,7 @@ const samples = [
     "Design a logo and brand identity for our bakery. Deliver SVG and PNG files. Our team will supply the brand guidelines and copy. Budget is ₹25,000. Deliver by 15 February 2027. Acceptance criteria: both files open in Figma and the owner approves the final logo.",
   ],
 ];
+const privacyHint = $("hint").innerHTML;
 const input = $("request"),
   modal = $("modal");
 let data = null,
@@ -75,8 +76,20 @@ function count() {
     input.value.length.toLocaleString("en-US") + " / 6,000";
   $("clear").hidden = !input.value;
   input.setCustomValidity("");
+  document
+    .querySelectorAll(".example")
+    .forEach((b, n) =>
+      b.setAttribute("aria-pressed", input.value === samples[n][3]),
+    );
 }
 input.oninput = count;
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    $("compose").requestSubmit();
+  }
+});
+$("analyze").title = "Analyze request (Ctrl or ⌘ + Enter)";
 input.addEventListener("paste", (e) => {
   const s = e.clipboardData.getData("text/plain");
   if (
@@ -116,19 +129,17 @@ $("paste").onclick = async () => {
   }
 };
 $("examples").innerHTML = samples
-  .map(([i, title, sub], n) =>
-    action(
-      "sample-" + n,
-      `<span class="tile">${icon(i)}</span><span><b>${title}</b><span class="sub">${sub}</span></span>${icon("arrow-up-right")}`,
-      "example",
-    ),
+  .map(([i, title], n) =>
+    action("sample-" + n, `${icon(i)}<span>${title}</span>`, "example"),
   )
   .join("");
 function showResults(yes) {
   $("start").hidden = yes;
   $("results").hidden = !yes;
-  if (yes) render();
-  else if (data) {
+  if (yes) {
+    render();
+    $("resultsTitle").focus({ preventScroll: true });
+  } else if (data) {
     $("hint").innerHTML = action(
       "resume",
       icon("arrow-left") + "Return to previous review",
@@ -142,9 +153,7 @@ function reset() {
   data = null;
   source = "";
   $("results").replaceChildren();
-  $("hint").innerHTML =
-    icon("lock-keyhole") +
-    "Your text stays in this tab. Leave out passwords and sensitive details.";
+  $("hint").innerHTML = privacyHint;
   showResults(false);
   replace("");
 }
@@ -177,6 +186,7 @@ $("compose").onsubmit = (e) => {
   const run = () => {
     source = next;
     data = BriefReady.analyze(source);
+    data.prompts = new Map(data.ask.map((q) => [q.key, q.value]));
     tab = "review";
     filter = "All";
     showResults(true);
@@ -242,10 +252,6 @@ const head = (title, sub) =>
   `<h2 class="editorTitle">${title}</h2><p class="muted">${sub}</p>`;
 function findings() {
   return (
-    head(
-      "Request review",
-      "Select a quote to locate it in the original request.",
-    ) +
     '<div class="filters">' +
     ["All", ...Object.keys(signals)]
       .map((s) =>
@@ -258,11 +264,18 @@ function findings() {
       .join("") +
     "</div>" +
     (data.rows
-      .map(({ status, label, quote, reason }, i) =>
-        filter !== "All" && filter !== status
-          ? ""
-          : `<div class="finding"><div><h3>${label}</h3>${quote ? action("quote-" + i, "“" + esc(quote) + "” " + icon("link-2"), "quote") : ""}${reason ? '<p class="explain">' + reason + "</p>" : ""}</div><span class="status ${status}">${icon(signals[status])}${status}</span></div>`,
-      )
+      .map(({ status, label, quote, reason, key }, i) => {
+        if (filter !== "All" && filter !== status) return "";
+        const question = data.prompts.get(key);
+        const detail = quote
+          ? action(
+              "quote-" + i,
+              "“" + esc(quote) + "” " + icon("link-2"),
+              "quote",
+            )
+          : esc(question || reason);
+        return `<div class="finding"><h3>${label}</h3><div class="detail">${detail}${reason && quote ? '<p class="explain">' + esc(reason) + "</p>" : ""}</div><span class="status ${status}">${icon(signals[status])}${status}</span></div>`;
+      })
       .join("") || "<p>No items in this category.</p>") +
     '<div class="actions">' +
     action("go-brief", "Edit draft brief" + icon("arrow-right"), "primary") +
@@ -277,7 +290,7 @@ function editor() {
   return (
     head(
       "Draft brief",
-      "Edit any field. Unresolved decisions stay open until you confirm them.",
+      "Edit the fields below as you hear back from the client.",
     ) +
     data.fields
       .map(
@@ -307,7 +320,7 @@ function questions() {
   return (
     head(
       "Client questions",
-      "Start with scope and timing. Edit the questions or remove any the client has already answered.",
+      "Edit the wording and remove any questions you’ve already settled.",
     ) +
     (data.ask
       .map(
@@ -325,7 +338,17 @@ function questions() {
 }
 function render() {
   $("results").innerHTML =
-    `<div class="between"><h1>Your project brief</h1>${action("new", icon("plus") + "New request", "small")}</div><div class="layout"><aside class="panel"><div class="between"><h2>Original request</h2>${action("edit", icon("pencil") + "Edit")}</div><div id="original">${highlighted()}</div><p class="muted">Local rule-based analysis · Check each finding before sharing.</p><div class="section">${action("download", icon("download") + "Download draft (.txt)", "outline")}</div></aside><section class="workspace panel"><div class="tabs">${tabs.map(([id, i, name]) => action("go-" + id, icon(i) + name, tab === id ? "active" : "")).join("")}</div><div id="entry">${tab === "review" ? findings() : tab === "brief" ? editor() : questions()}</div></section></div>`;
+    `<div class="between resultHeader"><h1 id="resultsTitle" tabindex="-1">Your project brief</h1><div class="row">${action("download", icon("download") + "<span>Download draft</span>", "outline", "Download draft as text")}${action("new", icon("plus") + "New request", "small")}</div></div>
+    <div class="layout">
+    <aside>
+      <div class="paper"><div class="between"><h2>Original request</h2>${action("edit", icon("pencil") + "Edit")}</div><div id="original">${highlighted()}</div></div>
+      <p class="readingTip">${icon("link-2")}<span>Pick a quote in Review to find the exact words in the request.</span></p>
+      <p class="muted">Local rules can miss context. Check the draft before you share it.</p>
+    </aside>
+    <section class="workspace panel">
+      <div class="tabs">${tabs.map(([id, i, name]) => action("go-" + id, icon(i) + name, tab === id ? "active" : "")).join("")}</div>
+      <div id="entry">${tab === "review" ? findings() : tab === "brief" ? editor() : questions()}</div>
+    </section></div>`;
   document
     .querySelectorAll(".tabs button,.filters button")
     .forEach((b) =>
@@ -340,6 +363,9 @@ function grow(el) {
 window.addEventListener("resize", () =>
   document.querySelectorAll(".field").forEach(grow),
 );
+$("results").addEventListener("focusin", (e) => {
+  if (e.target.matches(".field.pending")) e.target.select();
+});
 $("results").oninput = (e) => {
   const el = e.target,
     { key, index, check } = el.dataset;
@@ -423,7 +449,9 @@ document.addEventListener("click", (e) => {
     case "go":
       tab = value;
       render();
-      document.querySelector(".workspace").scrollIntoView({ block: "start" });
+      const area = document.querySelector(".workspace");
+      if (area.getBoundingClientRect().top < 0 || window.innerWidth <= 800)
+        area.scrollIntoView({ block: "start" });
       document.querySelector(".tabs .active").focus({ preventScroll: true });
       break;
     case "quote":

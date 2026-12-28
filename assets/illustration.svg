@@ -1,28 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 270" stroke="#1b1b18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <defs>
-  <pattern id="lines" width="4" height="4" patternTransform="rotate(38)" patternUnits="userSpaceOnUse"><path d="M0 0v4" stroke="#3258dc" stroke-width="1.4"/></pattern>
-  <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".95" fill="#bbc7ef"/></pattern>
+<pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M1 0v4" stroke-width="1.2"/></pattern>
+<path id="star" d="M0-14Q1-1 10 0 1 1 0 14-1 1-10 0-1-1 0-14" fill="#1b1b18" stroke-width="1.5"/>
 </defs>
-<ellipse cx="293" cy="126" rx="139" ry="105" fill="url(#dots)"/>
-<g stroke="#2149d1" stroke-width="2">
-<path d="M5 147q6-26 25-29c32-4 58 42 43 49S10 119 34 96s72-15 62 30-54 25-59 2 6-50 26-55 46 50 27 72-67 12-70-11 37-47 68-42-12 69-32 58 10-64 35-48-9 72-39 58S21 78 55 88s16 51-2 48 5-29 29-17c19 9 23 23 41 23"/>
-<path stroke-dasharray="5 6" d="M124 142c45 0 91-75 54-78s-19 67 50 47"/>
-<path d="m219 104 12 6-8 10"/>
-<g transform="rotate(10 305 120)">
-<path d="M255 51h115v153H255z" fill="#c0cffa"/>
-<path d="M255 51h115v153H255z" fill="url(#lines)"/>
-<rect x="246" y="43" width="117" height="153" rx="3" fill="#e5ebff"/>
-<path d="M237 39q0-4 4-4h83l30 29v120q0 4-4 4H241q-4 0-4-4z" fill="#fff"/>
-<path d="M324 35v25q0 4 4 4h26" fill="#b6cbff"/>
-<path d="M254 58h42" stroke-width="6"/>
-<path d="M254 73h59m-59 7h83" stroke-width="2.3"/>
-<g stroke-width="1.7"><rect x="254" y="96" width="12" height="12" rx="2"/><rect x="254" y="122" width="12" height="12" rx="2"/><rect x="254" y="148" width="12" height="12" rx="2"/>
-<path d="M256 100l4 4 9-12m-13 34 4 4 9-12m-13 34 4 4 9-12" stroke-width="2.5"/>
-<path d="M276 100h57m-57 7h40m-40 19h48m-48 7h31m-31 19h40m-40 7h24"/></g>
+<!-- Loose ink on the ground -->
+<g stroke-width="2"><path d="M92 254c46-2 116-1 148-2m18 1 62-1m-232 7 57-1m81-12 8 1m90 10h11"/></g>
+<ellipse cx="208" cy="252" rx="86" ry="4" fill="#1b1b18" stroke="none"/>
+<use href="#star" x="313" y="45"/><use href="#star" transform="translate(40 155) scale(.74)"/>
+<path d="M130 53q-9-14-23-18m31 10-6-20m16 14 3-10m218 61 11-8m-15-1 5-15" stroke-width="3.5"/>
+<!-- Black rubber limbs -->
+<g stroke-width="14">
+<path d="M192 165q5 43-53 48"/>
+<path d="M231 160q15 15 52 42"/>
+<path d="M251 122q42 53 76-5"/>
+<path d="M160 107q-17-3-53 30"/>
 </g>
-<circle cx="350" cy="171" r="37" fill="#fff"/>
-<circle cx="350" cy="171" r="32.5" fill="#2852e5"/>
-<path d="m333 170 12 13 23-25" stroke="white" stroke-width="6"/>
-<path d="M383 73q11 0 13-15 1 15 12 15-11 1-12 15-2-14-13-15ZM212 177q9 0 11-12 1 12 10 12-9 2-10 13-2-11-11-13Z" fill="#b9ceff"/>
-<path d="m245 27-8-11m-2 21-16-5m43-10 1-15M399 153l14-6m-15-6 6-8"/>
-</g></svg>
+<!-- Kicked-back shoe -->
+<g transform="rotate(-25 133 213)">
+<path d="M148 202q-4 11-2 20l-18 1-1-24Z" fill="#fffdf8"/>
+<path d="M140 201v20m-5-18v17" stroke-width="1.6"/>
+<path d="M138 222q-4-8-2-18l-15-7q-7-3-9 4l-5 18q-29-2-32 13-2 6 9 7l48 2q10 0 6-19Z" fill="#ff6336"/>
+<path d="M74 232q25 4 65 1 4 8-2 10l-52-1q-17-1-11-10Z" fill="#fffdf8"/>
+<path d="M86 234q-2-14 17-15M105 217l9 6m-6-12 9 6m-6-13 9 6" stroke-width="2.5"/>
+<path d="M81 240q29 3 54 1" stroke-width="1.3"/>
+</g>
+<!-- Leading shoe -->
+<g transform="rotate(-27 291 215)">
+<path d="M270 197q8-6 16-7l9 14-20 10Z" fill="#fffdf8"/>
+<path d="M276 195l8 12m-3-15 8 12" stroke-width="1.7"/>
+<path d="M263 209q3-9 29-10 7-1 12 9 27-14 34 1 5 8-2 16l-12 8-58 1Z" fill="#ff6336"/>
+<path d="M263 225q43 3 58-1 12-3 19-12 4 6-2 12-9 12-30 11h-42q-6 0-3-10Z" fill="#fffdf8"/>
+<path d="M319 224q-1-11-9-18m-8 1-6 7m1-13-6 8m-1-10-6 7" stroke-width="2.5"/>
+<path d="M267 232q46 3 58-3" stroke-width="1.5"/>
+</g>
+<!-- A curling page, a folded corner, and an inked edge -->
+<g transform="rotate(9 208 113)">
+<path d="M149 49q52 3 102-2l30 27q3 65-18 110-55 6-134-1 24-37 20-134Z" fill="#1b1b18"/>
+<path d="M145 44q47 3 101-2l30 26q5 64-18 111-64 7-135-1 28-46 22-134Z" fill="#fffefb"/>
+<path d="M246 42q3 19 0 30l30-4Z" fill="#ff6336"/>
+<path d="M246 73q13-1 25-4l-20 11Z" fill="url(#shade)" stroke-width="1.3"/>
+<path d="M159 62q22 1 38-1m-39 9h24" stroke-width="2.5"/>
+<path d="M163 158q20 3 38 1m-40 7q15 2 24 1" stroke-width="2"/>
+<g fill="#1b1b18" stroke="none">
+<ellipse cx="211" cy="97" rx="5" ry="12"/><ellipse cx="241" cy="93" rx="5" ry="12"/>
+</g>
+<path d="M202 80q5-7 12-6m18-2q6-4 11 0" stroke-width="3.5"/>
+<path d="M196 116q23 14 52-7-5 28-25 30-18 1-27-23" fill="#1b1b18"/>
+<path d="M211 133q7-10 22-6l5 3q-12 14-27 3Z" fill="#ff6336" stroke-width="1.5"/>
+<path d="M191 120q0-6 7-8m47-6 7 5" stroke-width="2.7"/>
+<path d="M186 104l-3 8m9-9-4 8m68-15-3 7m8-7-3 7" stroke="#fc5a2a" stroke-width="2.3"/>
+</g>
+<!-- Thumbs up -->
+<g transform="rotate(9 330 118)" fill="#fffefb">
+<path d="M310 122q-7-2-5-7 4-8 20 1 17 11 11 17-4 4-11-2Z"/>
+<path d="M311 116q-3-21 9-30l5-7q2-19 10-18 11 2 7 24 25-5 20 8 7 5 1 12 4 7-4 12-1 10-15 10l-11 1q-1-7-22-12Z"/>
+<path d="M363 93q-17-5-16 4 0 5 16 8-17-5-18 3 0 7 14 9-14-4-15 1-2 6 5 8M341 85l-7 6q8 5 3 16" stroke-width="2.5"/>
+</g>
+<!-- Carpenter's pencil -->
+<g transform="rotate(33 97 135)">
+<path d="M84 31q0-8 8-8h13q7 0 7 8v162l-14 36-14-36Z" fill="#ff6438"/>
+<path d="M84 46h28v15H84z" fill="#fffdf7"/>
+<path d="M85 52h26m-17 9v128m10-128v128" stroke-width="2.2"/>
+<path d="M84 193q4-9 10-1 5-8 10 0 4-8 8 1l-14 36Z" fill="#ffebcd"/>
+<path d="m93 215 10-1-5 15Z" fill="#1b1b18"/>
+</g>
+<!-- Glove wrapped around the pencil -->
+<g fill="#fffefb" transform="rotate(21 100 131)">
+<path d="M105 112q19 0 20 16 0 12-9 20l-22 5-14-26Z"/>
+<path d="M95 112q-24-4-23 8-9 4-4 13-6 7 1 13 0 9 22 9 12-2 6-11 10-4 3-13 6-5 2-11Z"/>
+<path d="M73 120q8-2 18 1m-23 12q6-3 19-1m-18 14q6-4 18-2" stroke-width="2.5"/>
+<path d="M115 133q-6-19-19-24-14-4-12 5 1 5 13 11-9 7-4 14"/>
+</g>
+<path d="M65 82h34M46 91l32-1m-17 11 30-1M43 204h26m-38 11 21-1m31-24 12-1" stroke-width="2.4"/>
+</svg>

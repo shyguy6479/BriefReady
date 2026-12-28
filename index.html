@@ -17,17 +17,16 @@
         <a class="brand" href="#start" id="brand"
           ><img
             src="assets/mark.svg"
-            width="34"
-            height="34"
+            width="39"
+            height="39"
             alt=""
           />BriefReady</a
         >
         <nav>
           <button id="how">
             <i data-i="circle-question-mark"></i>How it works</button
-          ><span class="divider"></span
           ><button id="privacy">
-            <i data-i="shield-check"></i><span>Private by design</span>
+            <i data-i="lock-keyhole"></i><span>Privacy</span>
           </button>
         </nav>
       </div>
@@ -35,13 +34,26 @@
     <main id="start">
       <section class="hero">
         <div>
-          <h1>Turn client requests<br />into <em>clear briefs.</em></h1>
+          <h1>
+            What’s the
+            <span
+              >brief<svg
+                viewBox="0 0 190 23"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  fill="currentColor"
+                  d="M2 16Q64-4 182 5Q192 8 186 10Q72 7 6 21Q-1 21 2 16M27 19Q94 10 154 14Q159 16 155 17Q104 14 27 21Z"
+                /></svg></span
+            >?
+          </h1>
           <p>
-            See what’s confirmed, flag vague details and draft the right
-            questions to ask before you start.
+            Paste a client message to see what’s agreed, what’s missing and what
+            to ask next.
           </p>
         </div>
-        <img src="assets/illustration.svg" width="440" height="240" alt="" />
+        <img src="assets/illustration.svg" width="410" height="270" alt="" />
       </section>
       <form id="compose" class="panel">
         <div class="between">
@@ -55,7 +67,7 @@
         <textarea
           id="request"
           maxlength="6000"
-          placeholder="Paste a client email, chat message or project description here…"
+          placeholder="“Hey, we need a simple website for our bakery. Could you get it ready by next week?”"
           spellcheck="true"
           autocomplete="off"
           aria-describedby="hint"
@@ -70,17 +82,27 @@
           </button>
         </div>
       </form>
+      <div class="examples-line">
+        <h2>Try an example</h2>
+        <div id="examples"></div>
+      </div>
       <p id="hint">
-        <i data-i="lock-keyhole"></i>Your text stays in this tab. Leave out
-        passwords and sensitive details.
+        <i data-i="shield-check"></i>Your request stays in this tab. Leave out
+        sensitive details.
       </p>
-      <div class="between examples-head"><h2>Try an example</h2></div>
-      <div id="examples"></div>
     </main>
     <main id="results" hidden></main>
     <footer>
-      <span>BriefReady &nbsp;·&nbsp; Team TeachHack</span
-      ><button id="about">About the analysis</button>
+      <span>Made by <b>Team TeachHack</b></span>
+      <div class="row">
+        <button id="about">About the analysis</button
+        ><a
+          href="https://github.com/shyguy6479/BriefReady"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Source code<i data-i="arrow-up-right"></i
+        ></a>
+      </div>
     </footer>
     <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
     <div id="notice" role="status"></div>
