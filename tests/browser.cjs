@@ -26,6 +26,8 @@ const url =
       });
       await page.goto(url, { timeout: 30000 });
       await page.evaluate(() => document.fonts.ready);
+      // Let the browser finish its initial favicon and font requests.
+      await page.waitForLoadState("networkidle");
       page.on("request", (request) => traffic.push(request.url()));
       const click = (a) =>
         page
