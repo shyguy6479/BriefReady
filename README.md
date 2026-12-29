@@ -41,9 +41,10 @@ Run the following with Node.js 20+ and the Python environment above.
     node --test tests/*.test.js
     node tests/benchmark.cjs
     node tests/precision.cjs
+    node tests/scenarios.cjs
     .venv/bin/python -m unittest discover -s tests
 
-The 20 targeted checks cover non-final dates, item prices, explicit exclusions, context and offline features. The on-device baseline at ff222cd passed 5/20 and the tuned rules passed 20/20 on those same cases. They are developer-written examples, not an independent accuracy estimate. The hybrid tests use simulated model outputs. The Python tests mock the provider and check response validation, limits, status codes and file isolation.
+The 20 targeted checks cover non-final dates, item prices, explicit exclusions, context and offline features. The on-device baseline at ff222cd passed 5/20 and the tuned rules passed 20/20 on those same cases. They are developer-written examples, not an independent accuracy estimate. The hybrid unit tests use simulated model outputs. The scenario tests replay recorded Gemini responses to fictional requests. The Python tests mock the provider and check response validation, limits, status codes and file isolation.
 
 The optional end-to-end check needs playwright-core and Google Chrome. Run from the project root.
 
@@ -75,3 +76,24 @@ This is a draft aid. Unfamiliar vocabulary, mixed languages, multiple projects, 
 ### Reproduce the formative check
 
 Run `node tests/benchmark.cjs`. This compares seven category labels on each of 12 developer-written synthetic requests. The script reduces mixed categories to Unclear. It checks only the status of the category, not the quality or completeness of all phrases or follow-up questions. The initial run matched 80/84 field labels. We used the same examples to tune the extractor, so the retest is a regression check. The test set is small, synthetic and not independent.
+
+
+### Gemini scenario evaluation
+
+We wrote 14 fictional requests modeled on client messages, including a clinic, a Shopify migration, an event site, a bilingual bakery request and a design handoff. We sent each through the same Python Gemini function used by the web app and checked the resulting fields, unresolved evidence and task list. The text and expected terms are in [requests.json](tests/requests.json). The [saved responses](tests/gemini-samples.json) are the validated model findings before browser checks.
+
+| Scenario set | Checks passed |
+| --- | ---: |
+| Original 10 messages, original responses and original analyzer at 2d1e902 | 42/52 |
+| Original 10 messages, original responses and updated analyzer | 52/52 |
+| Original 10 messages, new responses with updated prompt and analyzer | 52/52 |
+| Four more messages with updated prompt and analyzer | 24/24 |
+
+The changes separate required work from optional features and exclusions, preserve budget limits and tax wording, and distinguish a final handoff from reviews, event dates and requests for quotes. The original responses also pass after the browser fixes alone. These checks show an improvement to the combined product. They cannot isolate a benefit from the prompt itself.
+
+Each check compares specified terms in one field or the checklist. A question mark marks unresolved evidence and an exclamation mark forbids listed terms in confirmed work. The checks do not score the wording of every question or identify every possible omission. These are developer-written regression examples used during tuning. Results do not estimate accuracy on unseen projects. Five timed-out calls during the second run were retried for the evaluation. Scores cover completed responses only. In normal use the app falls back automatically on timeout.
+
+Run `node tests/scenarios.cjs` to replay both sets without an API key. To reproduce the baseline from this repository's Git history, run the following. The old implementation is expected to fail ten checks.
+
+    git show 2d1e902:analyzer.js > /tmp/briefready-original.cjs
+    node tests/scenarios.cjs /tmp/briefready-original.cjs

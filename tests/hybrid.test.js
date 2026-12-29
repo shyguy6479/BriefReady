@@ -78,3 +78,73 @@ test("a targeted follow-up is kept and an invented amount is removed", () => {
   );
   assert.ok(!r.ask.some((q) => q.value.includes("9000")));
 });
+test("quoted negatives do not cancel the positive part of a request", () => {
+  const r = run(
+    "Members can book rooms without registration.",
+    row("features", "book rooms without registration"),
+    row("features", "registration"),
+  );
+  assert.deepEqual(
+    r.checklist.map((c) => c.value),
+    ["book rooms"],
+  );
+  assert.equal(
+    r.fields.find((f) => f.key === "exclusions").value,
+    "without registration",
+  );
+});
+test("a quote deadline and an event date are not handoff dates", () => {
+  const r = run(
+    "Build a landing page. Quote by 3 June 2027. The event is on 17 July 2027.",
+    row("deliverable", "landing page"),
+    row("deadline", "3 June 2027"),
+    row("deadline", "17 July 2027"),
+  );
+  assert.equal(r.rows.find((f) => f.key === "deadline").status, "Missing");
+});
+test("a date suffix cannot turn the final release into the earlier review", () => {
+  const r = run(
+    "Design review 3 March 2027, go live 13 March 2027.",
+    row("milestones", "3 March 2027"),
+    row("deadline", "13 March 2027"),
+  );
+  assert.equal(
+    r.fields.find((f) => f.key === "deadline").value,
+    "13 March 2027",
+  );
+});
+test("drop withdrawn values even when the model repeats them", () => {
+  const r = run(
+    "Ignore the old budget of $600. Budget up to $690 plus tax.",
+    row("budget", "$600"),
+    row("budget", "$690"),
+  );
+  assert.equal(
+    r.fields.find((f) => f.key === "budget").value,
+    "up to $690 plus tax",
+  );
+  assert.ok(!r.ask.some((q) => q.key === "budget"));
+});
+test("a deposit and monthly hosting are not alternative budgets", () => {
+  const r = run(
+    "Hosting $30/month. We paid a $400 deposit. Budget £3,000 including VAT.",
+    row("budget", "$30"),
+    row("budget", "$400"),
+    row("budget", "£3,000"),
+  );
+  assert.equal(
+    r.fields.find((f) => f.key === "budget").value,
+    "£3,000 including VAT",
+  );
+  assert.ok(!r.ask.some((q) => q.key === "budget"));
+});
+test("separate the required feature from an optional one", () => {
+  const r = run(
+    "Search is required, login would be nice.",
+    row("features", "Search"),
+    row("features", "login"),
+  );
+  assert.equal(r.fields.find((f) => f.key === "features").value, "Search");
+  assert.ok(!r.ask.some((q) => q.key === "style"));
+  assert.ok(r.ask.some((q) => q.key === "features"));
+});

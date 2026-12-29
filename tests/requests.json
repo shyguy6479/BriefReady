@@ -1,0 +1,162 @@
+[
+  [
+    "clinic",
+    "Hi! We need a website for our clinic. Let patients book appointments without creating an account. No online payments at launch. We'll supply photos and copy. Launch by 14 May 2027. Budget capped at ₹75,000.",
+    {
+      "features": "book",
+      "exclusions": "account&payments",
+      "deadline": "14 May 2027",
+      "budget": "capped at ₹75,000",
+      "!tasks": "payments|account",
+      "content": "photos"
+    }
+  ],
+  [
+    "shop",
+    "Move our store to Shopify. Our products sell for $45 each. Hosting is $29/month and the total project budget is $3,200 including tax. We paid a $500 deposit yesterday. Import 800 products and keep the current URLs.",
+    {
+      "budget": "$3,200&including tax",
+      "!budget": "$29|$500|$45",
+      "tasks": "Shopify&800&URLs"
+    }
+  ],
+  [
+    "agency",
+    "Need a 5-page site with a contact form. First draft 2 April 2027, client review 6 April 2027, then go live on 16 April 2027. I'll send the copy on 28 March 2027.",
+    {
+      "deadline": "16 April 2027",
+      "!deadline": "2 April|6 April|March",
+      "milestones": "2 April&6 April",
+      "scope": "5-page",
+      "tasks": "contact form"
+    }
+  ],
+  [
+    "startup",
+    "We're after an iOS app. Login and search are required. Maybe add push notifications if budget allows. Chat is phase 2 only. We can spend 80k. Ideally done by next Friday.",
+    {
+      "tasks": "login&search",
+      "!tasks": "chat|notifications",
+      "exclusions": "chat",
+      "?features": "notifications",
+      "?budget": "80k",
+      "?deadline": "Friday"
+    }
+  ],
+  [
+    "rebrand",
+    "Create a logo and a brand guide. Supply SVG and PNG files and two revision rounds. No website needed. Our CEO signs off. Final handoff within 10 business days after approval. Budget £1,500.",
+    {
+      "deliverable": "logo&brand guide",
+      "tasks": "SVG&PNG",
+      "!tasks": "website",
+      "acceptance": "CEO",
+      "deadline": "10 business days",
+      "budget": "£1,500"
+    }
+  ],
+  [
+    "wedding",
+    "We need a wedding RSVP page. The wedding is on 9 August 2027. Can we have a call on 10 January 2027? Guests must be able to choose a meal and flag allergies. We haven't set a launch date yet.",
+    {
+      "!deadline": "August|January",
+      "tasks": "meal&allergies",
+      "deliverable": "RSVP",
+      "!tasks": "launch date"
+    }
+  ],
+  [
+    "correction",
+    "Build a portal for vendors. Correction: ignore the old deadline of 5 June 2027 and the old budget of $2,000. The new launch date is 19 June 2027. Our approved budget is $3,500. Vendors must upload invoices.",
+    {
+      "budget": "$3,500",
+      "deadline": "19 June 2027",
+      "!budget": "$2,000",
+      "!deadline": "5 June",
+      "tasks": "invoices"
+    }
+  ],
+  [
+    "ngo",
+    "Redesign our charity website. It needs to work on phones and support Hindi and English. Add donations via Stripe, not PayPal. We have a hard cap of INR 1.2 lakh. Sign-off requires WCAG 2.2 AA compliance.",
+    {
+      "budget": "cap of INR 1.2 lakh",
+      "tasks": "Stripe&Hindi&English",
+      "!tasks": "PayPal",
+      "exclusions": "PayPal",
+      "acceptance": "WCAG"
+    }
+  ],
+  [
+    "bakery",
+    "Hi bhai, bakery ke liye ek website chahiye. Menu aur WhatsApp ordering zaroori hai. Online payment nahi chahiye. Budget ₹30,000 hai. Launch 12 March 2027 tak.",
+    {
+      "deliverable": "website",
+      "tasks": "WhatsApp&Menu",
+      "!tasks": "payment",
+      "exclusions": "payment",
+      "budget": "₹30,000",
+      "deadline": "12 March 2027"
+    }
+  ],
+  [
+    "proposal",
+    "Need a dashboard for tracking sales. Please send your quote by 8 February 2027. We are considering either 4 or 6 screens. Project budget is between €4,000 and €6,000. CSV export is a must, PDF export would be nice.",
+    {
+      "!deadline": "February",
+      "?scope": "4&6",
+      "?budget": "€4,000&€6,000",
+      "tasks": "CSV",
+      "!tasks": "PDF",
+      "?features": "PDF"
+    }
+  ],
+  [
+    "fitness",
+    "We run a yoga studio. Please build an Android app with class booking, not subscriptions. A waitlist would be nice. We charge ₹450 per class. Budget up to ₹95,000 plus GST. Launch no later than 21 September 2027.",
+    {
+      "tasks": "Android&booking",
+      "!tasks": "subscriptions|waitlist",
+      "budget": "up to ₹95,000 plus GST",
+      "!budget": "450",
+      "deadline": "no later than 21 September 2027",
+      "?features": "waitlist"
+    }
+  ],
+  [
+    "conference",
+    "Make a landing page for our conference. The conference takes place on 18 November 2027. Please deliver the page by 1 October 2027. Include speaker bios and a link to buy tickets. Tickets cost $150 each. Our team will send the photos. No checkout on the site.",
+    {
+      "deadline": "1 October 2027",
+      "!deadline": "November",
+      "!budget": "150",
+      "tasks": "speaker&ticket",
+      "!tasks": "checkout",
+      "content": "team&photos"
+    }
+  ],
+  [
+    "catalog",
+    "Design a 12-page product brochure. We need print-ready PDF and editable InDesign files. First proof by 3 May 2027, final handoff by 13 May 2027. We provide all product images. The budget is capped at £2,400 excluding VAT.",
+    {
+      "deliverable": "brochure",
+      "tasks": "PDF&InDesign",
+      "milestones": "3 May 2027",
+      "deadline": "13 May 2027",
+      "content": "images",
+      "budget": "capped at £2,400 excluding VAT"
+    }
+  ],
+  [
+    "inventory",
+    "We already have a web dashboard with login and reports. Build a mobile app so staff can scan barcodes and work offline. Do not rebuild the dashboard. Maybe include photo uploads. Launch by 31 June 2027. We can spend 60k.",
+    {
+      "deliverable": "mobile app",
+      "tasks": "scan&offline",
+      "!tasks": "login|dashboard|uploads",
+      "?deadline": "31 June",
+      "?budget": "60k",
+      "?features": "photo"
+    }
+  ]
+]

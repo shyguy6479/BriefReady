@@ -1,0 +1,1032 @@
+{
+  "agency": {
+    "before": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "site",
+          "question": ""
+        },
+        {
+          "key": "scope",
+          "status": "Confirmed",
+          "quote": "5-page",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "contact form",
+          "question": ""
+        },
+        {
+          "key": "milestones",
+          "status": "Confirmed",
+          "quote": "First draft 2 April 2027",
+          "question": ""
+        },
+        {
+          "key": "milestones",
+          "status": "Confirmed",
+          "quote": "client review 6 April 2027",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "go live on 16 April 2027",
+          "question": ""
+        },
+        {
+          "key": "content",
+          "status": "Confirmed",
+          "quote": "I'll send the copy on 28 March 2027",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    },
+    "after": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "site",
+          "question": ""
+        },
+        {
+          "key": "scope",
+          "status": "Confirmed",
+          "quote": "5-page",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "contact form",
+          "question": ""
+        },
+        {
+          "key": "milestones",
+          "status": "Confirmed",
+          "quote": "First draft 2 April 2027",
+          "question": ""
+        },
+        {
+          "key": "milestones",
+          "status": "Confirmed",
+          "quote": "client review 6 April 2027",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "go live on 16 April 2027",
+          "question": ""
+        },
+        {
+          "key": "content",
+          "status": "Confirmed",
+          "quote": "I'll send the copy on 28 March 2027",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    }
+  },
+  "bakery": {
+    "before": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "website",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "Menu",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "WhatsApp ordering",
+          "question": ""
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "Online payment nahi chahiye",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "₹30,000",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "12 March 2027",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    },
+    "after": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "website",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "Menu",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "WhatsApp ordering",
+          "question": ""
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "Online payment nahi chahiye",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "₹30,000",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "12 March 2027",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    }
+  },
+  "clinic": {
+    "before": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "website",
+          "question": ""
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "No online payments at launch",
+          "question": ""
+        },
+        {
+          "key": "content",
+          "status": "Confirmed",
+          "quote": "We'll supply photos and copy",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "14 May 2027",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "₹75,000",
+          "question": ""
+        }
+      ],
+      "discarded": 1
+    },
+    "after": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "website",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "patients book appointments",
+          "question": ""
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "without creating an account",
+          "question": ""
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "No online payments",
+          "question": ""
+        },
+        {
+          "key": "content",
+          "status": "Confirmed",
+          "quote": "We'll supply photos and copy",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "14 May 2027",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "Budget capped at ₹75,000",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    }
+  },
+  "correction": {
+    "before": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "portal for vendors",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "19 June 2027",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "$3,500",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "Vendors must upload invoices",
+          "question": ""
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "ignore the old deadline of 5 June 2027",
+          "question": ""
+        }
+      ],
+      "discarded": 1
+    },
+    "after": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "portal for vendors",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "19 June 2027",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "$3,500",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "Vendors must upload invoices",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    }
+  },
+  "ngo": {
+    "before": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "charity website",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "work on phones",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "support Hindi and English",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "donations via Stripe",
+          "question": ""
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "not PayPal",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "INR 1.2 lakh",
+          "question": ""
+        },
+        {
+          "key": "acceptance",
+          "status": "Confirmed",
+          "quote": "WCAG 2.2 AA compliance",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    },
+    "after": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "charity website",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "work on phones",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "support Hindi and English",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "donations via Stripe",
+          "question": ""
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "not PayPal",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "INR 1.2 lakh",
+          "question": ""
+        },
+        {
+          "key": "acceptance",
+          "status": "Confirmed",
+          "quote": "WCAG 2.2 AA compliance",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    }
+  },
+  "proposal": {
+    "before": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "dashboard",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "8 February 2027",
+          "question": ""
+        },
+        {
+          "key": "scope",
+          "status": "Unclear",
+          "quote": "4 or 6 screens",
+          "question": "Would you like 4 or 6 screens for the dashboard?"
+        },
+        {
+          "key": "budget",
+          "status": "Unclear",
+          "quote": "between €4,000 and €6,000",
+          "question": "What is the specific budget for this project?"
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "CSV export is a must",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Unclear",
+          "quote": "PDF export would be nice",
+          "question": "Should PDF export be included as a required feature?"
+        }
+      ],
+      "discarded": 0
+    },
+    "after": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "dashboard",
+          "question": ""
+        },
+        {
+          "key": "scope",
+          "status": "Unclear",
+          "quote": "4 or 6 screens",
+          "question": "Could you please confirm the final number of screens needed for the dashboard?"
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "8 February 2027",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Unclear",
+          "quote": "between €4,000 and €6,000",
+          "question": "Could you please clarify your exact budget within the range provided?"
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "CSV export is a must",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Unclear",
+          "quote": "PDF export would be nice",
+          "question": "Would you like to include PDF export as a required feature for this project?"
+        }
+      ],
+      "discarded": 0
+    }
+  },
+  "rebrand": {
+    "before": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "logo",
+          "question": ""
+        },
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "brand guide",
+          "question": ""
+        },
+        {
+          "key": "constraints",
+          "status": "Confirmed",
+          "quote": "Supply SVG and PNG files",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "two revision rounds",
+          "question": ""
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "No website needed",
+          "question": ""
+        },
+        {
+          "key": "acceptance",
+          "status": "Confirmed",
+          "quote": "Our CEO signs off",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "within 10 business days after approval",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "£1,500",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    },
+    "after": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "logo and a brand guide",
+          "question": ""
+        },
+        {
+          "key": "constraints",
+          "status": "Confirmed",
+          "quote": "Supply SVG and PNG files",
+          "question": ""
+        },
+        {
+          "key": "scope",
+          "status": "Confirmed",
+          "quote": "two revision rounds",
+          "question": ""
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "No website needed",
+          "question": ""
+        },
+        {
+          "key": "acceptance",
+          "status": "Confirmed",
+          "quote": "Our CEO signs off",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "Final handoff within 10 business days after approval",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "£1,500",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    }
+  },
+  "shop": {
+    "before": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "Move our store to Shopify",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "total project budget is $3,200",
+          "question": ""
+        },
+        {
+          "key": "scope",
+          "status": "Confirmed",
+          "quote": "Import 800 products",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "keep the current URLs",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    },
+    "after": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "Move our store to Shopify",
+          "question": ""
+        },
+        {
+          "key": "scope",
+          "status": "Confirmed",
+          "quote": "Import 800 products",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "keep the current URLs",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "total project budget is $3,200 including tax",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    }
+  },
+  "startup": {
+    "before": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "iOS app",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "Login and search are required",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Unclear",
+          "quote": "Maybe add push notifications if budget allows",
+          "question": "Should push notifications be included in the primary scope or treated as an optional feature?"
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "Chat is phase 2 only",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "80k",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Unclear",
+          "quote": "done by next Friday",
+          "question": "What is the specific calendar date for the final project delivery?"
+        }
+      ],
+      "discarded": 0
+    },
+    "after": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "iOS app",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "Login",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "search",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Unclear",
+          "quote": "Maybe add push notifications if budget allows",
+          "question": "Would you like to include push notifications as a core feature?"
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "Chat is phase 2 only",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "80k",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Unclear",
+          "quote": "next Friday",
+          "question": "Could you please specify the exact date for next Friday?"
+        }
+      ],
+      "discarded": 0
+    }
+  },
+  "wedding": {
+    "before": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "wedding RSVP page",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "choose a meal",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "flag allergies",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Unclear",
+          "quote": "We haven't set a launch date yet.",
+          "question": "What is the desired deadline for the website launch?"
+        }
+      ],
+      "discarded": 0
+    },
+    "after": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "wedding RSVP page",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "choose a meal",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "flag allergies",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Unclear",
+          "quote": "We haven't set a launch date yet.",
+          "question": "When would you like the RSVP page to be live for your guests?"
+        }
+      ],
+      "discarded": 0
+    }
+  },
+  "catalog": {
+    "after": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "product brochure",
+          "question": ""
+        },
+        {
+          "key": "scope",
+          "status": "Confirmed",
+          "quote": "12-page",
+          "question": ""
+        },
+        {
+          "key": "constraints",
+          "status": "Confirmed",
+          "quote": "print-ready PDF and editable InDesign files",
+          "question": ""
+        },
+        {
+          "key": "milestones",
+          "status": "Confirmed",
+          "quote": "First proof by 3 May 2027",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "final handoff by 13 May 2027",
+          "question": ""
+        },
+        {
+          "key": "content",
+          "status": "Confirmed",
+          "quote": "We provide all product images",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "budget is capped at £2,400 excluding VAT",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    }
+  },
+  "conference": {
+    "after": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "landing page",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "1 October 2027",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "speaker bios",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "a link to buy tickets",
+          "question": ""
+        },
+        {
+          "key": "content",
+          "status": "Confirmed",
+          "quote": "Our team will send the photos",
+          "question": ""
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "No checkout on the site",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    }
+  },
+  "fitness": {
+    "after": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "Android app",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "class booking",
+          "question": ""
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "not subscriptions",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Unclear",
+          "quote": "A waitlist would be nice",
+          "question": "Would you like me to include a waitlist feature in the final scope?"
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "Budget up to ₹95,000 plus GST",
+          "question": ""
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "21 September 2027",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    }
+  },
+  "inventory": {
+    "after": {
+      "model": "gemini-3.1-flash-lite",
+      "findings": [
+        {
+          "key": "deliverable",
+          "status": "Confirmed",
+          "quote": "mobile app",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "scan barcodes",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Confirmed",
+          "quote": "work offline",
+          "question": ""
+        },
+        {
+          "key": "exclusions",
+          "status": "Confirmed",
+          "quote": "Do not rebuild the dashboard",
+          "question": ""
+        },
+        {
+          "key": "features",
+          "status": "Unclear",
+          "quote": "Maybe include photo uploads",
+          "question": "Would you like to include photo uploads as a project requirement?"
+        },
+        {
+          "key": "deadline",
+          "status": "Confirmed",
+          "quote": "31 June 2027",
+          "question": ""
+        },
+        {
+          "key": "budget",
+          "status": "Confirmed",
+          "quote": "60k",
+          "question": ""
+        }
+      ],
+      "discarded": 0
+    }
+  }
+}
