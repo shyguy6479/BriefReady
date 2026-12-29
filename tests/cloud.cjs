@@ -17,6 +17,10 @@ const assert = require("node:assert/strict");
         posts++;
         assert.equal(route.request().method(), "POST");
         assert.equal(route.request().postDataJSON().text.trim(), text);
+        if (mode === "recoverConnection") {
+          mode = "ok";
+          return route.abort();
+        }
         if (mode === "network") return route.abort();
         if (mode === "invalid")
           return route.fulfill({ status: 200, body: "not json" });
@@ -153,7 +157,7 @@ const assert = require("node:assert/strict");
         const before = posts;
         await page.click("#analyze");
         await page.waitForSelector("#engine.fallback");
-        assert.equal(posts, before + 1);
+        assert.equal(posts, before + (failure === "network" ? 2 : 1));
         assert.equal(await page.isVisible("#modal[open]"), false);
         assert.match(await page.innerText("#engine"), /On-device analysis/);
         assert.match(await page.innerText("#engine"), reason);
@@ -165,8 +169,16 @@ const assert = require("node:assert/strict");
         await page.click("#ok");
         await page.waitForSelector("#engine:not(.fallback)");
         assert.match(await page.innerText("#engine"), /Gemini/);
-        assert.equal(posts, before + 2);
+        assert.equal(posts, before + (failure === "network" ? 3 : 2));
       }
+      await click("new");
+      await page.click("#ok");
+      await page.fill("#request", text);
+      const beforeRetry = posts;
+      mode = "recoverConnection";
+      await page.click("#analyze");
+      await page.waitForSelector("#engine:not(.fallback)");
+      assert.equal(posts, beforeRetry + 2);
       assert.deepEqual(problems, []);
       console.log(width, "Gemini simulation passed");
       await page.close();

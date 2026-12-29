@@ -148,3 +148,16 @@ test("separate the required feature from an optional one", () => {
   assert.ok(!r.ask.some((q) => q.key === "style"));
   assert.ok(r.ask.some((q) => q.key === "features"));
 });
+test("a URL preservation obligation stays on the migration checklist", () => {
+  const text = "Migrate the blog and keep the current URLs.";
+  const r = run(text, row("extra", "keep the current URLs"));
+  assert.deepEqual(
+    r.checklist.map((c) => c.value),
+    ["keep the current URLs"],
+  );
+  const optional = run(
+    "Maybe keep the current URLs.",
+    row("extra", "Maybe keep the current URLs", "Unclear"),
+  );
+  assert.equal(optional.checklist.length, 0);
+});

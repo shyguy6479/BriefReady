@@ -192,6 +192,14 @@ const onPages = location.hostname === "shyguy6479.github.io";
 const endpoint = onPages
   ? "https://briefready-teachhack.vercel.app/api/analyze"
   : "/api/analyze";
+if (onPages && !offline) {
+  // Warm only the connection. The message stays in the editor until submission.
+  const link = document.createElement("link");
+  link.rel = "preconnect";
+  link.href = new URL(endpoint).origin;
+  link.crossOrigin = "anonymous";
+  document.head.append(link);
+}
 let pending = null;
 if (offline) {
   $("analyze").innerHTML = "Analyze request" + icon("arrow-right");
@@ -222,12 +230,32 @@ function loading(active) {
 $("cancel").onclick = () => {
   pending?.abort();
 };
+async function requestAnalysis(options) {
+  try {
+    return await fetch(endpoint, options);
+  } catch (error) {
+    // A broken connection before headers is distinct from a provider error.
+    // Never retry HTTP responses, quota limits, offline requests or cancellation.
+    if (
+      !(error instanceof TypeError) ||
+      options.signal.aborted ||
+      !navigator.onLine
+    )
+      throw error;
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    options.signal.throwIfAborted();
+    return fetch(endpoint, options);
+  }
+}
 async function processRequest(text) {
   let result;
   if (!offline) {
     const request = new AbortController();
     pending = request;
     loading(true);
+    const slow = setTimeout(() => {
+      $("progress").textContent = "Still waiting for Gemini…";
+    }, 4500);
     let timeout = false;
     const timer = setTimeout(() => {
       timeout = true;
@@ -236,7 +264,7 @@ async function processRequest(text) {
     try {
       const headers = { "Content-Type": "application/json" };
       if ($("access").value) headers["X-Brief-Access"] = $("access").value;
-      const response = await fetch(endpoint, {
+      const response = await requestAnalysis({
         method: "POST",
         headers,
         body: JSON.stringify({ text }),
@@ -279,6 +307,7 @@ async function processRequest(text) {
       result.fallback = errors[code];
     } finally {
       clearTimeout(timer);
+      clearTimeout(slow);
       loading(false);
       pending = null;
     }

@@ -563,6 +563,14 @@ const BriefReady = (() => {
         discarded++;
         continue;
       }
+      // URL preservation is a migration requirement even if labeled as a general obligation.
+      if (
+        key === "extra" &&
+        /\b(?:keep|retain|preserve|maintain)\b[^.!?]{0,50}\b(?:URLs?|permalinks?|redirects?)\b/i.test(
+          quote,
+        )
+      )
+        key = "constraints";
       const matching = local.filter((r) => overlap(r.quote, quote));
       const excluded = matching.find(
         (r) => r.key === "exclusions" && containsPhrase(r.quote, quote),

@@ -18,6 +18,14 @@ Typing and loading examples stay local. Submitting via **Analyze with Gemini** o
 
 The review identifies the engine used. A timeout, quota limit, server error, network failure or unusable response triggers an automatic on-device review with a reason. Every new analysis tries Gemini again. To retry the same message after fallback, choose **Edit** and analyze again. Confirming reanalysis replaces previous edits. **Cancel** stops waiting and preserves the draft without triggering fallback. Stopping a request does not undo transmission or guarantee cancellation at Google.
 
+### Response time and recovery
+
+The demo runs its Vercel function in Mumbai, close to the test client. The API reads Gemini’s structured response as a stream. It waits for the completion marker, validates the entire JSON document and checks the quotes before sending one result to the browser. It keeps the same model, 6,000-character input, 6,144-token output limit and required question field. It never displays partial findings. Each worker can reuse its provider connection pool on servers with ASGI lifespan support. GitHub Pages opens a connection to the backend in advance and can reuse CORS approval for ten minutes. Neither operation sends the client message.
+
+On a stalled stream, dropped connection or temporary provider failure, the server can make one more attempt with the same input. For messages up to 1,500 characters the server allows six seconds between reads on the first attempt and eleven seconds on retry. Messages over 1,500 characters get nine and fifteen seconds. The full operation has a 29-second server deadline. Quota errors, authorization errors, explicit retry restrictions, blocked outputs and validation failures do not trigger a provider retry. A persistent failure still results in an on-device review. The browser can retry a connection failure once before it receives a response, within the same 33-second overall deadline. A retry may incur an additional provider charge.
+
+Inspect the POST response’s `Server-Timing` header for elapsed server time and provider attempt count. It contains no client text. Tests exercise dropped streams, long messages, quota limits, interrupted connections, browser cancellation and the server deadline.
+
 ## Run locally
 
 Open index.html directly for on-device analysis only. For the full app, install Python 3.11+ and run these commands in this folder.
